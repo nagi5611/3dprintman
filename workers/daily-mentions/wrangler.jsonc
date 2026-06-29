@@ -1,0 +1,16 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mmh-3dprinter-daily-mentions",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "triggers": {
+    "crons": ["0 21 * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "3dprinterman-db",
+      "database_id": "1c945c7e-52e2-4516-be46-2d99e767ea33"
+    }
+  ]
+}

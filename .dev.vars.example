@@ -1,0 +1,16 @@
+ADMIN_PASSWORD=change-me
+SESSION_SECRET=change-me-to-random-32-chars
+
+# Optional: Google OAuth (Cloudflare Pages secrets in production)
+GOOGLE_OAUTH_CLIENT_ID=
+GOOGLE_OAUTH_CLIENT_SECRET=
+
+# Optional: Microsoft OAuth
+MICROSOFT_OAUTH_CLIENT_ID=
+MICROSOFT_OAUTH_CLIENT_SECRET=
+
+# Email OTP — Resend HTTP API (recommended, free tier: 3,000 emails/month)
+# https://resend.com/docs/send-with-cloudflare-workers
+RESEND_API_KEY=
+AUTH_EMAIL_FROM=noreply@mmh-virtual.jp
+AUTH_EMAIL_FROM_NAME=松山南高校 3D印刷予約

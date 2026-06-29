@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ログイン | 松山南高校 自然科学部 3D印刷予約</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="login-page-body">
+  <header class="site-header login-page-header">
+    <div class="header-inner login-header-inner">
+      <a href="/" class="site-title">松山南高校 自然科学部 <span>3D印刷予約</span></a>
+      <a href="/" class="auth-header-btn auth-header-btn-muted">予約ページへ</a>
+    </div>
+  </header>
+
+  <main class="login-page-main">
+    <div class="login-page-layout">
+      <section class="login-hero">
+        <div class="login-hero-accent" aria-hidden="true"></div>
+        <div class="login-hero-layers" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="login-hero-inner">
+          <p class="login-hero-school">松山南高校</p>
+          <p class="login-hero-club">自然科学部</p>
+          <h2 class="login-hero-title">3D印刷<span>予約</span></h2>
+          <p class="login-hero-lead">
+            部内3Dプリンターの利用予約サイトです。部活動・探究などの造形物を、希望日に印刷できます。
+          </p>
+          <p class="login-hero-note">ログインは任意です。未ログインでも予約できます。</p>
+        </div>
+      </section>
+
+      <div class="login-page-form-col">
+        <div class="auth-page-wrap">
+          <div id="auth-main-card">
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">ログイン</button>
+              <button type="button" class="auth-tab" data-auth-tab="signup" role="tab">サインイン</button>
+            </div>
+
+            <div class="auth-card">
+              <div id="auth-alert"></div>
+
+              <div class="auth-oauth auth-oauth-row">
+                <button type="button" class="auth-oauth-btn auth-oauth-btn-icon" id="auth-google-btn" aria-label="Googleでログイン"></button>
+                <button type="button" class="auth-oauth-btn auth-oauth-btn-icon" id="auth-microsoft-btn" aria-label="Microsoftでログイン"></button>
+              </div>
+
+              <p class="auth-divider"><span>またはメールアドレス</span></p>
+
+              <div class="auth-panels">
+                <div id="login-panel" class="auth-tab-panel">
+                  <div id="login-form-step">
+                    <form id="login-send-code-form" class="auth-form">
+                      <div class="form-group">
+                        <label for="login-email">メールアドレス</label>
+                        <input type="email" id="login-email" autocomplete="email" required />
+                      </div>
+                      <button type="submit" class="auth-submit-btn">認証コードを送信</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div id="signup-panel" class="auth-tab-panel is-inactive">
+                  <div id="signup-form-step">
+                    <form id="signup-send-code-form" class="auth-form">
+                      <div class="form-group">
+                        <label for="signup-email">メールアドレス</label>
+                        <input type="email" id="signup-email" autocomplete="email" required />
+                      </div>
+                      <div class="form-row">
+                        <div class="form-group combobox-wrap">
+                          <label for="signup-homeroom">ホームルーム</label>
+                          <input type="text" id="signup-homeroom" autocomplete="off" placeholder="例: 301" required />
+                          <ul class="combobox-list hidden" id="signup-homeroom-list"></ul>
+                        </div>
+                        <div class="form-group">
+                          <label for="signup-student-number">出席番号</label>
+                          <input type="number" id="signup-student-number" min="1" max="50" required />
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label for="signup-student-name">名前</label>
+                        <input type="text" id="signup-student-name" placeholder="松山太郎" required />
+                      </div>
+                      <button type="submit" class="auth-submit-btn">認証コードを送信</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div id="code-step" class="hidden">
+                <p class="hint auth-code-hint"><span id="verify-email-label"></span> に送信した6桁のコードを入力してください</p>
+                <form id="verify-code-form" class="auth-form">
+                  <div class="form-group">
+                    <label for="verify-code-input">認証コード</label>
+                    <input type="text" id="verify-code-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required />
+                  </div>
+                  <button type="submit" class="auth-submit-btn" id="verify-submit-btn">ログイン</button>
+                </form>
+                <div class="auth-code-actions">
+                  <button type="button" class="btn-link" id="resend-code-btn">コードを再送</button>
+                  <button type="button" class="btn-link" id="back-to-form-btn">戻る</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="profile-panel" class="hidden">
+            <div class="auth-card auth-card-standalone">
+              <h1 class="auth-profile-title">プロフィール登録</h1>
+              <p class="hint">予約時の本人確認に使います。登録後は入力不要になります。</p>
+              <form id="profile-form" class="auth-form">
+                <div class="form-row">
+                  <div class="form-group combobox-wrap">
+                    <label for="profile-homeroom">ホームルーム</label>
+                    <input type="text" id="profile-homeroom" autocomplete="off" placeholder="例: 301" required />
+                    <ul class="combobox-list hidden" id="profile-homeroom-list"></ul>
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-student-number">出席番号</label>
+                    <input type="number" id="profile-student-number" min="1" max="50" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="profile-student-name">名前</label>
+                  <input type="text" id="profile-student-name" placeholder="松山太郎" required />
+                </div>
+                <button type="submit" class="auth-submit-btn">保存して予約ページへ</button>
+              </form>
+            </div>
+          </div>
+
+          <p class="login-page-foot hint">ログインしなくても予約できます。<a href="/">予約ページへ戻る</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../js/login.js"></script>
+</body>
+</html>

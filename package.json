@@ -1,0 +1,26 @@
+{
+  "name": "3dprinterman",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pages:dev": "npm run build && wrangler pages dev dist",
+    "pages:deploy": "npm run build && wrangler pages deploy dist --project-name=mmh-3dprinter",
+    "cron:deploy": "wrangler deploy --config workers/daily-mentions/wrangler.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply 3dprinterman-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply 3dprinterman-db --remote",
+    "types": "wrangler types",
+    "check:mobile-calendar": "node scripts/check-mobile-calendar.mjs",
+    "check:mobile-ui": "node scripts/check-mobile-ui.mjs",
+    "check:mobile-admin": "node scripts/check-mobile-admin.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "wrangler": "^4.14.0"
+  }
+}
