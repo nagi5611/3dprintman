@@ -95,6 +95,13 @@ import {
   resolveReservationIdentity,
 } from './lib/auth-handlers';
 import { getAuthenticatedUser } from './lib/user-auth';
+import {
+  buildClearDevSessionCookie,
+  buildDevSessionCookie,
+  isDevAuthenticated,
+  validateDevPassword,
+} from './lib/dev-auth';
+import { getAllUsers } from './lib/users-db';
 
 interface Env {
   DB: D1Database;
@@ -113,6 +120,7 @@ interface Env {
   AUTH_EMAIL_FROM?: string;
   AUTH_EMAIL_FROM_NAME?: string;
   RESEND_API_KEY?: string;
+  DEV_PASSWORD?: string;
 }
 
 /** Parses route segments from the catch-all path param. */
@@ -795,6 +803,39 @@ export const onRequest: PagesFunction<Env> = async (context) => {
         count: filtered.length,
         scales: existingScales,
       });
+    }
+
+    // POST /api/dev/login
+    if (method === 'POST' && segments[0] === 'dev' && segments[1] === 'login') {
+      const body = await request.json<{ password: string }>();
+      if (!validateDevPassword(body.password ?? '', env)) {
+        return error('パスワードが正しくありません', 401);
+      }
+      const secure = url.protocol === 'https:';
+      const cookie = await buildDevSessionCookie(env, secure);
+      return json({ ok: true }, 200, { 'Set-Cookie': cookie });
+    }
+
+    const devRoutes = segments[0] === 'dev';
+    if (devRoutes && !(segments[1] === 'login' && method === 'POST')) {
+      const authed = await isDevAuthenticated(request, env);
+      if (!authed) return error('認証が必要です', 401);
+    }
+
+    // POST /api/dev/logout
+    if (method === 'POST' && segments[0] === 'dev' && segments[1] === 'logout') {
+      return json({ ok: true }, 200, { 'Set-Cookie': buildClearDevSessionCookie() });
+    }
+
+    // GET /api/dev/session
+    if (method === 'GET' && segments[0] === 'dev' && segments[1] === 'session') {
+      return json({ authenticated: true });
+    }
+
+    // GET /api/dev/users
+    if (method === 'GET' && segments[0] === 'dev' && segments[1] === 'users') {
+      const users = await getAllUsers(env.DB);
+      return json({ users, count: users.length });
     }
 
     // POST /api/admin/login

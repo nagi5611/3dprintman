@@ -5,6 +5,7 @@ export const MAX_FILE_SIZE = 200 * 1024 * 1024;
 export const SLOT_CAPACITY = 1.0;
 export const LEAD_TIME_DAYS = 2;
 export const SESSION_COOKIE = 'session';
+export const DEV_SESSION_COOKIE = 'dev_session';
 export const USER_SESSION_COOKIE = 'user_session';
 export const OAUTH_STATE_COOKIE = 'oauth_state';
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7;

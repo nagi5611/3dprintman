@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Console | users</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="dev-page-body">
+  <section id="dev-login-section">
+    <header class="dev-header">
+      <div class="dev-header-inner">
+        <span class="dev-logo">dev/users</span>
+        <a href="/" class="dev-link-muted">← 予約サイト</a>
+      </div>
+    </header>
+    <main class="dev-login-main">
+      <div class="dev-login-card">
+        <h1>Developer Console</h1>
+        <p class="dev-login-hint">登録ユーザーのデータベースをスプレッドシート形式で閲覧します。</p>
+        <div id="dev-login-alert"></div>
+        <form id="dev-login-form" class="dev-login-form">
+          <label for="dev-password">Password</label>
+          <input type="password" id="dev-password" autocomplete="current-password" required />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+    </main>
+  </section>
+
+  <section id="dev-console-section" class="hidden">
+    <header class="dev-header">
+      <div class="dev-header-inner">
+        <span class="dev-logo">dev/users</span>
+        <div class="dev-header-actions">
+          <span id="dev-user-count" class="dev-badge">0 rows</span>
+          <button type="button" id="dev-refresh-btn" class="dev-btn-ghost">Refresh</button>
+          <button type="button" id="dev-logout-btn" class="dev-btn-ghost">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dev-console-main">
+      <div class="dev-toolbar">
+        <input type="search" id="dev-search" placeholder="Filter rows…" class="dev-search" />
+        <span class="dev-toolbar-hint">users テーブル · D1</span>
+      </div>
+      <div class="dev-sheet-wrap">
+        <table class="dev-sheet" id="dev-users-table">
+          <thead>
+            <tr>
+              <th data-col="id">id</th>
+              <th data-col="email">email</th>
+              <th data-col="provider">provider</th>
+              <th data-col="homeroom">homeroom</th>
+              <th data-col="student_number">#</th>
+              <th data-col="student_name">name</th>
+              <th data-col="has_password">pwd</th>
+              <th data-col="created_at">created_at</th>
+              <th data-col="last_login_at">last_login</th>
+            </tr>
+          </thead>
+          <tbody id="dev-users-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <script type="module" src="./js/dev.js"></script>
+</body>
+</html>
