@@ -1,5 +1,6 @@
 ADMIN_PASSWORD=change-me
 SESSION_SECRET=change-me-to-random-32-chars
+DEV_PASSWORD=1234
 
 # Optional: Google OAuth (Cloudflare Pages secrets in production)
 GOOGLE_OAUTH_CLIENT_ID=

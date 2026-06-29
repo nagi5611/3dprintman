@@ -2609,3 +2609,319 @@ tr:hover td {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
   }
 }
+
+/* Developer console (/dev) */
+.dev-page-body {
+  --dev-bg: #0f1117;
+  --dev-surface: #161b22;
+  --dev-border: #30363d;
+  --dev-text: #e6edf3;
+  --dev-muted: #8b949e;
+  --dev-accent: #58a6ff;
+  --dev-header-h: 48px;
+  background: var(--dev-bg);
+  color: var(--dev-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.dev-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--dev-header-h);
+  border-bottom: 1px solid var(--dev-border);
+  background: var(--dev-surface);
+}
+
+.dev-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 1rem;
+  max-width: 100%;
+}
+
+.dev-logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dev-accent);
+}
+
+.dev-link-muted {
+  font-size: 0.8125rem;
+  color: var(--dev-muted);
+  text-decoration: none;
+}
+
+.dev-link-muted:hover {
+  color: var(--dev-text);
+  text-decoration: none;
+}
+
+.dev-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dev-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--dev-muted);
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--dev-border);
+  border-radius: 4px;
+}
+
+.dev-btn-ghost {
+  font-size: 0.8125rem;
+  color: var(--dev-muted);
+  background: transparent;
+  border: 1px solid var(--dev-border);
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.dev-btn-ghost:hover {
+  color: var(--dev-text);
+  border-color: var(--dev-muted);
+}
+
+.dev-login-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--dev-header-h));
+  padding: 2rem 1rem;
+}
+
+.dev-login-card {
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  border: 1px solid var(--dev-border);
+  border-radius: 8px;
+  background: var(--dev-surface);
+}
+
+.dev-login-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.dev-login-hint {
+  margin: 0 0 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--dev-muted);
+  line-height: 1.5;
+}
+
+.dev-login-form label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--dev-muted);
+  margin-bottom: 0.35rem;
+}
+
+.dev-login-form input {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--dev-border);
+  border-radius: 4px;
+  background: var(--dev-bg);
+  color: var(--dev-text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.875rem;
+}
+
+.dev-login-form button {
+  width: 100%;
+  padding: 0.55rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--dev-accent);
+  color: #0d1117;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.dev-login-form button:hover {
+  filter: brightness(1.08);
+}
+
+.dev-alert {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+}
+
+.dev-alert-error {
+  background: rgba(248, 81, 73, 0.15);
+  color: #ff7b72;
+  border: 1px solid rgba(248, 81, 73, 0.4);
+}
+
+.dev-console-main {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--dev-header-h));
+  overflow: hidden;
+}
+
+.dev-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--dev-border);
+  background: var(--dev-surface);
+}
+
+.dev-search {
+  flex: 1;
+  max-width: 20rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--dev-border);
+  border-radius: 4px;
+  background: var(--dev-bg);
+  color: var(--dev-text);
+  font-size: 0.8125rem;
+}
+
+.dev-toolbar-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--dev-muted);
+}
+
+.dev-sheet-wrap {
+  flex: 1;
+  overflow: auto;
+}
+
+.dev-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  table-layout: fixed;
+}
+
+.dev-sheet thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.dev-sheet th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  background: #1c2128;
+  border-right: 1px solid var(--dev-border);
+  border-bottom: 1px solid var(--dev-border);
+  color: var(--dev-muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.dev-sheet th:hover {
+  color: var(--dev-text);
+  background: #21262d;
+}
+
+.dev-sheet th.sorted {
+  color: var(--dev-accent);
+}
+
+.dev-sheet th.sorted::after {
+  content: attr(data-dir);
+  margin-left: 0.35rem;
+  opacity: 0.7;
+}
+
+.dev-sheet th[data-dir='asc']::after {
+  content: '↑';
+}
+
+.dev-sheet th[data-dir='desc']::after {
+  content: '↓';
+}
+
+.dev-sheet td {
+  padding: 0.4rem 0.65rem;
+  border-right: 1px solid var(--dev-border);
+  border-bottom: 1px solid var(--dev-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dev-sheet tbody tr:hover td {
+  background: rgba(88, 166, 255, 0.06);
+}
+
+.dev-sheet td.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--dev-muted);
+}
+
+.dev-sheet td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dev-tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: lowercase;
+}
+
+.dev-tag-email {
+  background: rgba(88, 166, 255, 0.15);
+  color: #79c0ff;
+}
+
+.dev-tag-google {
+  background: rgba(248, 81, 73, 0.15);
+  color: #ff7b72;
+}
+
+.dev-tag-microsoft {
+  background: rgba(63, 185, 80, 0.15);
+  color: #7ee787;
+}
+
+.dev-sheet th:nth-child(1),
+.dev-sheet td:nth-child(1) { width: 7rem; }
+.dev-sheet th:nth-child(2),
+.dev-sheet td:nth-child(2) { width: 14rem; }
+.dev-sheet th:nth-child(3),
+.dev-sheet td:nth-child(3) { width: 5.5rem; }
+.dev-sheet th:nth-child(4),
+.dev-sheet td:nth-child(4) { width: 4.5rem; }
+.dev-sheet th:nth-child(5),
+.dev-sheet td:nth-child(5) { width: 3rem; }
+.dev-sheet th:nth-child(6),
+.dev-sheet td:nth-child(6) { width: 8rem; }
+.dev-sheet th:nth-child(7),
+.dev-sheet td:nth-child(7) { width: 3rem; }
+.dev-sheet th:nth-child(8),
+.dev-sheet td:nth-child(8) { width: 10rem; }
+.dev-sheet th:nth-child(9),
+.dev-sheet td:nth-child(9) { width: 10rem; }

@@ -112,6 +112,46 @@ export async function updateUserProfile(
   return getUserById(db, userId);
 }
 
+export type DevUserRow = {
+  id: string;
+  email: string;
+  provider: User['provider'];
+  provider_sub: string | null;
+  homeroom: string | null;
+  student_number: number | null;
+  student_name: string | null;
+  has_password: boolean;
+  created_at: string;
+  last_login_at: string | null;
+};
+
+/** Lists all users for the developer console (no password hash). */
+export async function getAllUsers(db: D1Database): Promise<DevUserRow[]> {
+  const rows = await db
+    .prepare(
+      `SELECT id, email, provider, provider_sub, homeroom, student_number, student_name,
+              password_hash, created_at, last_login_at
+       FROM users
+       ORDER BY created_at DESC`
+    )
+    .all<
+      Pick<User, 'id' | 'email' | 'provider' | 'provider_sub' | 'homeroom' | 'student_number' | 'student_name' | 'password_hash' | 'created_at' | 'last_login_at'>
+    >();
+
+  return (rows.results ?? []).map((row) => ({
+    id: row.id,
+    email: row.email,
+    provider: row.provider,
+    provider_sub: row.provider_sub,
+    homeroom: row.homeroom,
+    student_number: row.student_number,
+    student_name: row.student_name,
+    has_password: Boolean(row.password_hash),
+    created_at: row.created_at,
+    last_login_at: row.last_login_at,
+  }));
+}
+
 /** Updates last login timestamp. */
 export async function touchUserLogin(db: D1Database, userId: string): Promise<void> {
   await db
